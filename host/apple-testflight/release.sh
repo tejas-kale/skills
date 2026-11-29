@@ -111,7 +111,7 @@ ship() {
 
   echo "==> [$platform] Archiving $scheme"
   xcodebuild -project "$PROJECT" -scheme "$scheme" -configuration Release -destination "$dest" \
-    -archivePath "$archive" -allowProvisioningUpdates archive -quiet \
+    -archivePath "$archive" -allowProvisioningUpdates MTL_COMPILER_FLAGS="-Wno-c++17-extensions" archive -quiet \
     || die "[$platform] archive failed. \"Your team has no devices\": build once for a real device (iPhone via Xcode
        with the phone connected; this Mac with -destination 'platform=macOS' -allowProvisioningDeviceRegistration),
        then re-run with --keep-build."
