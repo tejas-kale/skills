@@ -60,6 +60,12 @@ fi
 
 # --- Build number: one bump shared by every platform in this run. -----------------------------------------
 if [[ $KEEP_BUILD == 0 ]]; then
+  # Never go below a build this machine already uploaded: the spec can lag (an unmerged bump on another branch).
+  last=$(cat "$OUT"/uploaded-* 2>/dev/null | sort -n | tail -1 || true)
+  if [[ -n $last && $last -gt $BUILD ]]; then
+    echo "==> $SPEC says build $BUILD, but $last was already uploaded; continuing from $last"
+    BUILD=$last
+  fi
   BUILD=$((BUILD + 1))
   sed -i '' -E "s/^([[:space:]]*CURRENT_PROJECT_VERSION:[[:space:]]*).*/\1\"$BUILD\"/" "$SPEC"
 elif [[ $EXPORT_ONLY == 0 ]]; then
@@ -150,9 +156,19 @@ ship() {
   [[ $EXPORT_ONLY == 1 ]] && { echo "==> [$platform] Export only: $pkg"; return; }
 
   echo "==> [$platform] Validating"
-  xcrun altool --validate-app -f "$pkg" -t "$type" "${AUTH[@]}" \
-    || die "[$platform] validation failed. \"No suitable application records\": the App Store Connect app record is
-       missing or lacks this platform. Re-run with --keep-build once fixed."
+  if ! xcrun altool --validate-app -f "$pkg" -t "$type" "${AUTH[@]}" >"$dir/validate.log" 2>&1; then
+    cat "$dir/validate.log"
+    if grep -q 'ATTRIBUTE.INVALID.DUPLICATE' "$dir/validate.log"; then
+      prev=$(sed -nE 's/.*previousBundleVersion : ([0-9]+).*/\1/p' "$dir/validate.log" | head -1)
+      die "[$platform] build $BUILD is not higher than the last upload (${prev:-unknown}).
+       Set CURRENT_PROJECT_VERSION to ${prev:-that number} in $SPEC and re-run without --keep-build."
+    elif grep -q 'No suitable application records' "$dir/validate.log"; then
+      die "[$platform] the App Store Connect app record is missing or lacks this platform.
+       Re-run with --keep-build once fixed."
+    else
+      die "[$platform] validation failed; altool's error is above and in $dir/validate.log"
+    fi
+  fi
 
   echo "==> [$platform] Uploading build $BUILD"
   xcrun altool --upload-app -f "$pkg" -t "$type" "${AUTH[@]}" 2>&1 | tee "$dir/upload.log"
