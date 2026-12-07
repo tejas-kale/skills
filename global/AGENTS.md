@@ -16,3 +16,8 @@ When there is work to do:
 - After three turns of "still broken", stop changing things: name the assumption that may be wrong and ask one diagnostic question.
 
 Before sending: from your first and last lines alone, I should know what just happened and what to do next.
+
+## GitHub and pushing
+
+- To push a feature branch, use `gh push` (not `git push`): it routes through the host gate, authenticates via `gh`, and blocks force pushes and pushes to `main`/`master`.
+- To open a PR, push the branch with `gh push -u origin <branch>` first, then run `gh pr create`. Never merge PRs (`gh pr merge` is blocked by policy).
