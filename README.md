@@ -21,7 +21,7 @@ Skills without a manifest row are mine. Rows are skills copied from an upstream 
 
 ## Using the checkout
 
-- Host: run `scripts/refresh`. It symlinks every dir in `skills/` and `host/` into `~/.claude/skills` and `~/.agents/skills`. It never replaces a real file or dir, or a symlink that points outside this checkout: it reports a conflict, carries on and exits non-zero. It removes links into this checkout whose skill is gone, and touches nothing else. Override the target dirs with `SKILL_LINK_DIRS` (colon-separated).
+- Host: run `scripts/refresh`. It symlinks every dir in `skills/` and `host/` into `~/.claude/skills`, `~/.agents/skills`, `~/.gemini/config/skills` (Antigravity app) and `~/.gemini/skills` (Antigravity CLI). It never replaces a real file or dir, or a symlink that points outside this checkout: it reports a conflict, carries on and exits non-zero. It removes links into this checkout whose skill is gone, and touches nothing else. Override the target dirs with `SKILL_LINK_DIRS` (colon-separated).
 - Containers: the wrappers in `~/Code/config` mount `skills/` (not the repo root, not `host/`) read-only: at `~/.claude/skills` in the Claude container and `~/.pi/agent/skills` in the Pi container. A new skill is live in the next session, with no image rebuild. `SKILLS_DIR` overrides the mounted path.
 
 ## Refresh
@@ -41,6 +41,7 @@ scripts/refresh --add <name> <owner/repo> <path-in-repo> [ref]
 - `writing-for-agents/SKILL-MECHANICS.md`: a "Procedural anchor" section and a changed intro sentence.
 - `grilling/SKILL.md`: ask each round through the harness's structured question tool when there is one (`AskUserQuestion`, `ask_user_question`).
 - `ask-matt/SKILL.md`, `ask-matt/PHASE-BOUNDARIES.md`: `/handoff` replaced by `/bye` (transfer).
+- `prototype/UI.md`: step 5 runs `ui-smells` on every variant before hand-over.
 
 ## Credits
 

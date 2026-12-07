@@ -3,11 +3,11 @@
 # refresh --bump <name|all> [ref]          3-way merge upstream changes into skills copied from an upstream (no commit)
 # refresh --add <name> <owner/repo> <path-in-repo> [ref]   copy one more upstream skill into skills/<name>
 #   ref: a tag, branch or commit. Default: the latest vX.Y.Z tag, else the default branch.
-# Env: SKILL_LINK_DIRS (colon-separated, default ~/.claude/skills:~/.agents/skills),
+# Env: SKILL_LINK_DIRS (colon-separated, default ~/.claude/skills:~/.agents/skills:~/.gemini/config/skills:~/.gemini/skills),
 #      UPSTREAM_URL_BASE (default https://github.com).
 ROOT=$(cd "$(dirname "$0")/.." && pwd -P)
 MANIFEST=$ROOT/manifest.tsv
-LINK_DIRS=${SKILL_LINK_DIRS:-$HOME/.claude/skills:$HOME/.agents/skills}
+LINK_DIRS=${SKILL_LINK_DIRS:-$HOME/.claude/skills:$HOME/.agents/skills:$HOME/.gemini/config/skills:$HOME/.gemini/skills}
 UPSTREAM=${UPSTREAM_URL_BASE:-https://github.com}
 TAB=$(printf '\t')
 TMP=

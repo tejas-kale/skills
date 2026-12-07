@@ -1,0 +1,11 @@
+{
+  "pages": [
+    {
+      "displayName": "Sales",
+      "layout": [
+        {"widget": {"name": "t1", "textbox_spec": "EMEA fell 8% after the price change."}},
+        {"widget": {"name": "k1", "spec": {"frame": {"title": "Orders per day"}}}}
+      ]
+    }
+  ]
+}

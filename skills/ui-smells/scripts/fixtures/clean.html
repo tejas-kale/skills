@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; color: #111; background: #fff; }
+  .accent { background: #0b6e4f; color: #fff; }
+  th { text-transform: uppercase; letter-spacing: 0.05em; } /* ui-smells: allow eyebrow — table column headers */
+  .spinner { animation: spin 1s linear infinite; }
+</style>
+</head>
+<body>
+  <h1>Open tasks</h1>
+  <p>Assign bugs, track progress, and ship updates.</p>
+  <button class="accent">New task</button>
+  <span class="animate-pulse">Loading tasks…</span> <!-- ui-smells: allow pulse — skeleton while data loads -->
+  <table><tr><th>Task</th><th>Owner</th></tr></table>
+  <p>Read the transform docs at https://example.com/CSS//guide</p>
+</body>
+</html>
