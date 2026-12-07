@@ -21,7 +21,7 @@ Skills without a manifest row are mine. Rows are skills copied from an upstream 
 
 ## Using the checkout
 
-- Host: run `scripts/refresh`. It symlinks every dir in `skills/` and `host/` into `~/.claude/skills` and `~/.agents/skills`. It never replaces a real file or dir, or a symlink that points outside this checkout: it reports a conflict, carries on and exits non-zero. It removes links into this checkout whose skill is gone, and touches nothing else. Override the target dirs with `SKILL_LINK_DIRS` (colon-separated).
+- Host: run `scripts/refresh`. It symlinks every dir in `skills/` and `host/` into `~/.claude/skills`, `~/.agents/skills`, `~/.gemini/config/skills` (Antigravity app) and `~/.gemini/skills` (Antigravity CLI). It never replaces a real file or dir, or a symlink that points outside this checkout: it reports a conflict, carries on and exits non-zero. It removes links into this checkout whose skill is gone, and touches nothing else. Override the target dirs with `SKILL_LINK_DIRS` (colon-separated).
 - Containers: the wrappers in `~/Code/config` mount `skills/` (not the repo root, not `host/`) read-only: at `~/.claude/skills` in the Claude container and `~/.pi/agent/skills` in the Pi container. A new skill is live in the next session, with no image rebuild. `SKILLS_DIR` overrides the mounted path.
 
 ## Refresh
@@ -41,11 +41,13 @@ scripts/refresh --add <name> <owner/repo> <path-in-repo> [ref]
 - `writing-for-agents/SKILL-MECHANICS.md`: a "Procedural anchor" section and a changed intro sentence.
 - `grilling/SKILL.md`: ask each round through the harness's structured question tool when there is one (`AskUserQuestion`, `ask_user_question`).
 - `ask-matt/SKILL.md`, `ask-matt/PHASE-BOUNDARIES.md`: `/handoff` replaced by `/bye` (transfer).
+- `prototype/UI.md`: step 5 runs `ui-smells` on every variant before hand-over.
 
 ## Credits
 
 - [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, `licenses/mattpocock-skills.LICENSE`): the `engineering`, `productivity` and `misc` skills at v1.3.1, except `git-guardrails-claude-code` and `handoff` (replaced by `threads` and `bye`).
 - [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) (MIT, `licenses/i-have-adhd.LICENSE`): `i-have-adhd`.
+- [janestreet/agent_skills](https://github.com/janestreet/agent_skills) (MIT, `licenses/janestreet-agent_skills.LICENSE`): `socratic-tutor`.
 - `show-me` is adapted from [humanlayer/skills](https://github.com/humanlayer/skills): ASCII output in place of Mermaid and HTML.
 - `evals` distils the method of *Evals for AI Engineers* (Shreya Shankar and Hamel Husain, O'Reilly, 2026). The text, the examples and `scripts/evalstats.py` are written here; no text of the book is copied.
 - `explain` takes its idea and its page patterns from [html-effectiveness](https://thariqs.github.io/html-effectiveness/) (Anthropic, Apache-2.0). The template, the scripts and the house style are written here; `PATTERNS.md` links to those examples.

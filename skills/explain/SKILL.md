@@ -53,9 +53,9 @@ Done when no `{{fill: ...}}` is left and every section of the recipe is on the p
 
 ## 5. Check
 
-Run `python3 <this skill's directory>/scripts/check_page.py <page>` and fix the page until it reports 0 errors. Read each warning and fix it or keep it for the hand-over. When your harness can open a browser, also look at the page in light and dark and at phone width.
+Run `python3 <this skill's directory>/scripts/check_page.py <page>` and fix the page until it reports 0 errors. Read each warning and fix it or keep it for the hand-over. When your harness can open a browser, also look at the page in light and dark and at phone width. Then run the `ui-smells` skill on the page's content; the template's own CSS is out of its scope.
 
-Done when the checker prints `0 errors`.
+Done when the checker prints `0 errors` and ui-smells has finished.
 
 ## 6. Hand over
 

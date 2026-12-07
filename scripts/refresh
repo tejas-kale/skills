@@ -3,11 +3,11 @@
 # refresh --bump <name|all> [ref]          3-way merge upstream changes into skills copied from an upstream (no commit)
 # refresh --add <name> <owner/repo> <path-in-repo> [ref]   copy one more upstream skill into skills/<name>
 #   ref: a tag, branch or commit. Default: the latest vX.Y.Z tag, else the default branch.
-# Env: SKILL_LINK_DIRS (colon-separated, default ~/.claude/skills:~/.agents/skills),
+# Env: SKILL_LINK_DIRS (colon-separated, default ~/.claude/skills:~/.agents/skills:~/.gemini/config/skills:~/.gemini/skills),
 #      UPSTREAM_URL_BASE (default https://github.com).
 ROOT=$(cd "$(dirname "$0")/.." && pwd -P)
 MANIFEST=$ROOT/manifest.tsv
-LINK_DIRS=${SKILL_LINK_DIRS:-$HOME/.claude/skills:$HOME/.agents/skills}
+LINK_DIRS=${SKILL_LINK_DIRS:-$HOME/.claude/skills:$HOME/.agents/skills:$HOME/.gemini/config/skills:$HOME/.gemini/skills}
 UPSTREAM=${UPSTREAM_URL_BASE:-https://github.com}
 TAB=$(printf '\t')
 TMP=
@@ -37,7 +37,7 @@ check() {
   for d in $(skill_dirs); do
     n=$(basename "$d")
     [ -f "$d/SKILL.md" ] || { echo "$d: no SKILL.md" >&2; bad=1; continue; }
-    fm=$(awk 'NR==1&&$0!="---"{exit} NR>1&&$0=="---"{exit} NR>1&&/^name:/{sub(/^name:[ ]*/,"");print;exit}' "$d/SKILL.md")
+    fm=$(awk 'NR==1&&$0!="---"{exit} NR>1&&$0=="---"{exit} NR>1&&/^name:/{sub(/^name:[ ]*/,"");gsub(/^["\047]|["\047][ ]*$/,"");print;exit}' "$d/SKILL.md")
     [ "$fm" = "$n" ] || { echo "$d/SKILL.md: name '$fm' does not match the dir" >&2; bad=1; }
     if [ -d "$ROOT/skills/$n" ] && [ -d "$ROOT/host/$n" ]; then
       [ "$d" = "$ROOT/skills/$n" ] && { echo "name clash: $n is in both skills/ and host/" >&2; bad=1; }
@@ -160,7 +160,7 @@ add() { # <name> <owner/repo> <path> [ref]
   sha=$(resolve "$CLONE" "$4") || die "cannot resolve ${4:-latest} in $2"
   extract "$CLONE" "$sha" "$3" "$TMP/new" || die "$3 not found in $2 at $sha"
   [ -f "$TMP/new/$3/SKILL.md" ] || die "$3 has no SKILL.md at $sha"
-  grep -qx "name: $1" "$TMP/new/$3/SKILL.md" || die "name in $3/SKILL.md is not '$1'; pass the skill's own name"
+  grep -qxE "name: [\"']?$1[\"']?" "$TMP/new/$3/SKILL.md" || die "name in $3/SKILL.md is not '$1'; pass the skill's own name"
   cp -R "$TMP/new/$3" "$ROOT/skills/$1"
   printf '%s\t%s\t%s\t%s\n' "$1" "$2" "$3" "$sha" >> "$MANIFEST"
   check || die "added $1 but the check failed"

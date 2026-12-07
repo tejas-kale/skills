@@ -1,0 +1,11 @@
+{
+  "pages": [
+    {
+      "displayName": "🚀 Growth Overview",
+      "layout": [
+        {"widget": {"name": "t1", "textbox_spec": "Unlock your sales potential with real-time insights"}},
+        {"widget": {"name": "k1", "spec": {"frame": {"title": "LIVE"}}}}
+      ]
+    }
+  ]
+}

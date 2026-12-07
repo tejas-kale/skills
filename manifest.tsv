@@ -29,3 +29,4 @@ migrate-to-shoehorn	mattpocock/skills	skills/misc/migrate-to-shoehorn	24fe0ef773
 scaffold-exercises	mattpocock/skills	skills/misc/scaffold-exercises	24fe0ef7737efae15c87225755e9f6f5965e4888
 setup-pre-commit	mattpocock/skills	skills/misc/setup-pre-commit	24fe0ef7737efae15c87225755e9f6f5965e4888
 i-have-adhd	ayghri/i-have-adhd	skills/i-have-adhd	1ecea1993b7fce257ffbd686c070948b5e07eda6
+socratic-tutor	janestreet/agent_skills	socratic-tutor	45a7e47ad18b692e0df94df5619bc38b482f3d51
