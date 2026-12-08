@@ -27,3 +27,8 @@ Before sending: from your first and last lines alone, I should know what just ha
 
 - To push a feature branch, use `gh push` (not `git push`): it routes through the host gate, authenticates via `gh`, and blocks force pushes and pushes to `main`/`master`.
 - To open a PR, push the branch with `gh push -u origin <branch>` first, then run `gh pr create`. Never merge PRs (`gh pr merge` is blocked by policy).
+
+## Xcode and Apple builds
+
+- Run Apple build and simulator commands through the `xcode` host gate inside the sandbox (`xcode xcodebuild ...`, `xcode xcodegen`, `xcode swift test`, `xcode swift build`, `xcode xcrun simctl ...`) rather than calling `/usr/bin/xcodebuild` or requesting unsandboxed execution.
+- Every path argument must sit under `~/Code`.

@@ -85,16 +85,17 @@ No condition held: report "idle" and stop.
 
 ## Worktree
 
-Work only in `<app repo>/.agent-worktrees/issue-<n>`, never in the main checkout: Tejas may have uncommitted work there.
+Work only in a worktree, never in the main checkout: Tejas may have uncommitted work there.
 
-```bash
-git fetch origin
-grep -qx '.agent-worktrees/' .git/info/exclude || echo '.agent-worktrees/' >> .git/info/exclude
-git worktree add .agent-worktrees/issue-<n> -b agent/<me>/issue-<n> origin/main   # new work
-git worktree add .agent-worktrees/issue-<n> agent/<me>/issue-<n>                    # existing branch
-```
-
-Remove the worktree (`git worktree remove`) when step 1 closes its issue.
+- **Claude Code:** call `EnterWorktree` (Seatbelt blocks `git worktree add`), then `git fetch origin` and `git switch -c agent/claude/issue-<n> origin/main` (or `git switch agent/claude/issue-<n>` for an existing branch).
+- **Codex / Antigravity:** use `<app repo>/.agent-worktrees/issue-<n>`:
+  ```bash
+  git fetch origin
+  grep -qx '.agent-worktrees/' .git/info/exclude || echo '.agent-worktrees/' >> .git/info/exclude
+  git worktree add .agent-worktrees/issue-<n> -b agent/<me>/issue-<n> origin/main   # new work
+  git worktree add .agent-worktrees/issue-<n> agent/<me>/issue-<n>                    # existing branch
+  ```
+  Remove the worktree (`git worktree remove`) when step 1 closes its issue.
 
 ## Checks
 
