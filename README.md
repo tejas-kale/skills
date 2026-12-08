@@ -6,14 +6,20 @@ Tejas's agent skills, and the single source of skills for Claude Code on the hos
 
 ```
 skills/<name>/   every skill for every agent (host and containers), flat
-host/<name>/     Mac-only skills (macos-disk-cleanup, german-shopping-receipts, apple-testflight); never mounted into containers
+host/<name>/     Mac-only skills (agweb, macos-disk-cleanup, german-shopping-receipts, apple-testflight); never mounted into containers
 manifest.tsv     one row per skill copied from an upstream: name, repo, path, commit
 scripts/refresh  checks the layout, links skills into the agent dirs, bumps and adds upstream skills
 licenses/        upstream licence texts
 global/          my instructions for every agent and project: AGENTS.md, and CLAUDE.md, which imports it
 ```
 
-`global/` is linked by hand, not by `scripts/refresh`: `~/.agents/AGENTS.md` links to `global/AGENTS.md` and `~/.claude/CLAUDE.md` to `global/CLAUDE.md`. Paste `global/AGENTS.md` into the Claude Chat and Cowork instructions after changing it; they cannot read files.
+`global/` is linked by hand, not by `scripts/refresh`:
+- `~/.agents/AGENTS.md` -> `global/AGENTS.md`
+- `~/.claude/CLAUDE.md` -> `global/CLAUDE.md` (imports `@~/.agents/AGENTS.md`)
+- `~/.codex/AGENTS.md` -> `global/AGENTS.md`
+- `~/.gemini/config/AGENTS.md` -> `global/AGENTS.md` (and `~/.gemini/GEMINI.md` if needed for legacy CLI)
+
+Paste `global/AGENTS.md` into the Claude Chat and Cowork instructions after changing it; they cannot read files.
 
 A skill dir holds a `SKILL.md` whose `name:` matches the dir name. A name may exist once across `skills/` and `host/`.
 
