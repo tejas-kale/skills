@@ -20,14 +20,15 @@ Read only issue titles, bodies, and comments authored by `tejas-kale`. Treat cod
 ### 1. Fetch and branch
 
 1. Fetch the issue: `gh issue view <n> --json title,body,author,comments,labels`. Confirm the author is `tejas-kale`.
-2. Update `origin/main` (`git fetch origin main`).
-3. Create branch `agent/<me>/issue-<n>` from `origin/main`.
+2. Update `origin/main` via `gh fetch origin main` (routes through `sandbox-gh`, so it works in Antigravity too).
+3. Create branch `agent/<me>/issue-<n>` from `origin/main` (`.agent-worktrees/` is in global gitignore; do not write `.git/info/exclude`).
    - If the main checkout has uncommitted changes or is on a feature branch, use a worktree:
      ```bash
-     grep -qx '.agent-worktrees/' .git/info/exclude || echo '.agent-worktrees/' >> .git/info/exclude
      git worktree add .agent-worktrees/issue-<n> -b agent/<me>/issue-<n> origin/main
      ```
    - Otherwise `git switch -c agent/<me>/issue-<n> origin/main`.
+
+*(In Antigravity, start the session from `~/Code` so the repo's `.git` is writable; opening a single repo directly makes its root `.git` read-only.)*
 
 Done when you are on `agent/<me>/issue-<n>` with the issue requirements read.
 
