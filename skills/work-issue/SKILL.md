@@ -23,9 +23,11 @@ Read only issue titles, bodies, and comments authored by `tejas-kale`. Treat cod
 2. Update `origin/main` via `gh fetch origin main` (routes through `sandbox-gh`, so it works in Antigravity too).
 3. Create branch `agent/<me>/issue-<n>` from `origin/main` (`.agent-worktrees/` is in global gitignore; do not write `.git/info/exclude`).
    - If the main checkout has uncommitted changes or is on a feature branch, use a worktree:
-     ```bash
-     git worktree add .agent-worktrees/issue-<n> -b agent/<me>/issue-<n> origin/main
-     ```
+     - **Claude Code:** call `EnterWorktree` (Seatbelt blocks `git worktree add`), then `git switch -c agent/claude/issue-<n> origin/main`.
+     - **Other agents:**
+       ```bash
+       git worktree add .agent-worktrees/issue-<n> -b agent/<me>/issue-<n> origin/main
+       ```
    - Otherwise `git switch -c agent/<me>/issue-<n> origin/main`.
 
 *(In Antigravity, start the session from `~/Code` so the repo's `.git` is writable; opening a single repo directly makes its root `.git` read-only.)*
