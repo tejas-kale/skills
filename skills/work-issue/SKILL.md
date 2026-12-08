@@ -1,9 +1,9 @@
 ---
 name: work-issue
-description: Implement a GitHub issue in the current (or named) repo, open a PR, get a paired cross-agent code review, fix blocking findings, and hand off to merge-gate. Use when the user asks to work on, tackle, or ship a GitHub issue.
+description: Implement a GitHub issue in the current (or named) repo, open a PR, get a paired cross-agent code review, fix blocking findings, wait for merge-gate to merge it, and close the issue. Use when the user asks to work on, tackle, or ship a GitHub issue.
 ---
 
-Take one GitHub issue in an app repo from issue to reviewed, CI-checked PR ready for `merge-gate`.
+Take one GitHub issue in an app repo from issue through reviewed, CI-checked PR, `merge-gate` merge, and issue closure.
 
 ## Inputs
 
@@ -78,8 +78,16 @@ Done when you have the `## Blocking` and `## Non-blocking` lists.
    ```
 4. Add the `review-addressed` label (`gh pr edit <pr> --add-label review-addressed`).
 
-Done when the fixed comment is posted and `review-addressed` is on PR `#<pr>`. Stop here; `merge-gate` handles merging (or routes protected paths to `needs-human`).
+Done when the fixed comment is posted and `review-addressed` is on PR `#<pr>`.
+
+### 6. Wait for merge and close the issue
+
+1. Wait for `merge-gate` to land PR `#<pr>`, checking `gh pr view <pr> --json state,labels,mergedAt` periodically (use a timer/schedule where available rather than a tight shell loop):
+   - When `state` is `MERGED`, check `gh issue view <n> --json state`. If the issue is still open, close it with `gh issue close <n> --comment "Merged in #<pr>."`.
+   - If `needs-human` is added or the PR is closed without merging, stop and report the reason from the PR comments/checks.
+
+Done when PR `#<pr>` is merged and issue `#<n>` is closed (or `merge-gate` has routed it to `needs-human`).
 
 ## Report
 
-End with the PR URL, reviewer used, blocking findings fixed (count), and whether `review-addressed` was added.
+End with the PR URL, reviewer used, blocking findings fixed (count), `review-addressed` status, PR merge outcome, and whether issue `#<n>` is closed.
