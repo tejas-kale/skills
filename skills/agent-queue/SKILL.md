@@ -39,7 +39,7 @@ For each agent-queue issue labelled `in-progress` whose claim marker names me:
 
 - Its PR is merged → comment the PR link, close the issue, remove `in-progress`.
 - Its PR was closed unmerged → **stuck** ("PR closed without merge").
-- It has no PR and the claim is over 3 hours old → **stuck** ("claim went stale: crash or quota").
+- It has no PR, and its latest claim marker is over 3 hours old and newer than any stuck marker → **stuck** ("claim went stale: crash or quota"). A stuck marker newer than the latest claim means it was stuck before; step 4 resumes it once `tejas-kale` removes `needs-human`.
 - Its PR has no review marker and is over 6 hours old → **stuck** on the PR ("no review from <reviewer>").
 
 Tidying does not count as the pass's unit of work: continue to step 2.
@@ -68,11 +68,13 @@ Condition: an open PR whose writer (from its branch) is paired with me as review
 
 Condition: the app has no open pipeline PR and no agent-queue issue labelled `in-progress` (one issue per app at a time), and there is an open agent-queue issue labelled `agent:<me>` and `app:<app>`, authored by `tejas-kale`, without `in-progress`, `needs-human` or `quota-blocked`. Take the oldest.
 
+Resume instead when an issue labelled `in-progress`, whose claim marker names me, has no PR and no `needs-human`, and its latest stuck marker is newer than its latest claim marker: `tejas-kale` cleared it. Comment the claim marker again, enter its existing worktree (see **Worktree**), read the stuck comment, and continue from step 3.
+
 1. **Claim**: add `in-progress`, comment the claim marker.
 2. Create the worktree on branch `agent/<me>/issue-<n>` from `origin/main`.
 3. Do the work. A bug: use the diagnosing-bugs skill to find the cause, then the tdd skill. A feature: the tdd skill at the seams the issue implies. Keep to the issue's scope.
 4. Run the **checks** until green. Commit with messages that say what changed.
-5. `git push -u origin agent/<me>/issue-<n>`.
+5. `gh push -u origin agent/<me>/issue-<n>` (plain `git push` has no credentials in the sandbox).
 6. Open the PR with `gh pr create -R tejas-kale/<app>`, body from the pr skill, ending with `Issue: tejas-kale/agent-queue#<n>` and `Writer: <me>`.
 
 Done when the PR exists and links the issue. The issue keeps `in-progress` until step 1 closes it.
@@ -97,6 +99,8 @@ Remove the worktree (`git worktree remove`) when step 1 closes its issue.
 ## Checks
 
 The app's CI workflow (`.github/workflows/ci.yml`) is the source of truth: run the same test and build commands locally, from the worktree. A pass that cannot run them reports which ones it skipped.
+
+Your sandbox blocks Apple's toolchain and the Simulator, so run them through the `xcode` gate, which runs the command on the host from the current directory: `xcode xcodebuild …`, `xcode swift test`, `xcode xcodegen`, `xcode xcrun simctl …` (screenshots: `xcode xcrun simctl io booted screenshot <path under the worktree>`). Every path argument must sit under `~/Code`. The gate refuses archive, export, upload and signing flags; a refusal is a stuck failure, not a cue to find another route.
 
 ## Stuck
 
