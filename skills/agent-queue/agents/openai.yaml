@@ -1,0 +1,3 @@
+interface:
+  display_name: "Agent Queue"
+  short_description: "One unattended pass of the issue-to-PR pipeline"
