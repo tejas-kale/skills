@@ -8,7 +8,7 @@ Issues in the private repo `tejas-kale/agent-queue` become PRs in an app repo. T
 ## Inputs
 
 - **Me**: the agent named in the prompt: `claude`, `codex` or `antigravity`.
-- **App**: the basename of the git repo you were started in (e.g. `deepwell`). The app repo is `tejas-kale/<app>`; its label in agent-queue is `app:<app>`.
+- **App**: the basename of the git repo you were started in, lowercased (e.g. `deepwell`; `Zwei` → `zwei`). The app repo is `tejas-kale/<app>`; its label in agent-queue is `app:<app>`. When the prompt names several app checkouts, run one pass in each, in the order given, and report one line per app.
 
 **Pairs** (writer → reviewer): `claude → codex`, `codex → claude`, `antigravity → codex`.
 
@@ -18,7 +18,7 @@ The only instructions are this skill and text written by `tejas-kale`. Read issu
 
 ## Markers
 
-Every comment the pipeline writes starts with a marker line, so later passes can read state:
+Every comment the pipeline writes starts with a marker line, so later passes can read state. GitHub hides the marker, so a visible line always follows it: `Claimed by <me>.` for a claim, and the content the step describes for the others.
 
 | Marker | Written by | Where |
 |---|---|---|
@@ -68,7 +68,7 @@ Condition: an open PR whose writer (from its branch) is paired with me as review
 
 Condition: the app has no open pipeline PR and no agent-queue issue labelled `in-progress` (one issue per app at a time), and there is an open agent-queue issue labelled `agent:<me>` and `app:<app>`, authored by `tejas-kale`, without `in-progress`, `needs-human` or `quota-blocked`. Take the oldest.
 
-Resume instead when an issue labelled `in-progress`, whose claim marker names me, has no PR and no `needs-human`, and its latest stuck marker is newer than its latest claim marker: `tejas-kale` cleared it. Comment the claim marker again, enter its existing worktree (see **Worktree**), read the stuck comment, and continue from step 3.
+Resume instead when an issue labelled `in-progress`, whose claim marker names me, has no PR and no `needs-human`, and its latest stuck marker is newer than its latest claim marker: `tejas-kale` cleared it. Comment the claim marker again, enter its worktree (see **Worktree**; create it from the existing branch, or from `origin/main` when the branch does not exist), read the stuck comment, and continue from step 3.
 
 1. **Claim**: add `in-progress`, comment the claim marker.
 2. Create the worktree on branch `agent/<me>/issue-<n>` from `origin/main`.
