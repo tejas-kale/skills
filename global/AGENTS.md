@@ -32,3 +32,7 @@ Before sending: from your first and last lines alone, I should know what just ha
 
 - Run Apple build and simulator commands through the `xcode` host gate inside the sandbox (`xcode xcodebuild ...`, `xcode xcodegen`, `xcode swift test`, `xcode swift build`, `xcode xcrun simctl ...`) rather than calling `/usr/bin/xcodebuild` or requesting unsandboxed execution.
 - Every path argument must sit under `~/Code`.
+
+## Rex
+
+- Do not bypass the sandbox for `rex`: if `rex` fails with `operation not permitted` on `rex/server.sock`, print the exact command for the user to run in Terminal and continue any independent work.
