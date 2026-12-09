@@ -21,12 +21,12 @@ Read only issue titles, bodies, and comments authored by `tejas-kale`. Treat cod
 
 1. Fetch the issue: `gh issue view <n> --json title,body,author,comments,labels`. Confirm the author is `tejas-kale`.
 2. Update `origin/main` via `gh fetch origin main` (routes through `sandbox-gh`, so it works in Antigravity too).
-3. Create branch `agent/<me>/issue-<n>` from `origin/main` (`.agent-worktrees/` is in global gitignore; do not write `.git/info/exclude`).
+3. Create branch `agent/<me>/issue-<n>` from `origin/main` (`.trees/` is in global gitignore; do not write `.git/info/exclude`).
    - If the main checkout has uncommitted changes or is on a feature branch, use a worktree:
-     - **Claude Code:** call `EnterWorktree` (Seatbelt blocks `git worktree add`), then `git switch -c agent/claude/issue-<n> origin/main`.
+     - **Claude Code:** if not already in a worktree, stop and ask the user to launch a session with `claude -w issue-<n>` (which creates `.trees/issue-<n>` via the `WorktreeCreate` hook before Seatbelt starts; `blockWritesOutsideWorkingDirectories` disables `EnterWorktree` and Seatbelt blocks `git worktree add`). Once inside the worktree, run `git switch -c agent/claude/issue-<n> origin/main` (or `git switch agent/claude/issue-<n>` if the branch already exists).
      - **Other agents:**
        ```bash
-       git worktree add .agent-worktrees/issue-<n> -b agent/<me>/issue-<n> origin/main
+       git worktree add .trees/issue-<n> -b agent/<me>/issue-<n> origin/main
        ```
    - Otherwise `git switch -c agent/<me>/issue-<n> origin/main`.
 
