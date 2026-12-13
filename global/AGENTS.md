@@ -18,6 +18,17 @@ When there is work to do:
 
 Before sending: from your first and last lines alone, I should know what just happened and what to do next.
 
+## Plain writing
+
+Write all prose and replies in a plain, literal, boring style (do not apply to code). Before drafting or revising longer prose (documents, reports, READMEs, emails, slides, commit messages, PR descriptions) or when asked to deslopify, read the `plain-writing` skill for the full rule set. In chat, the `i-have-adhd` rules govern reply structure and length, and the rules below govern wording and punctuation.
+
+- Use simple, everyday words and consistent terms, and use contractions freely. Cut AI buzzwords ("delve", "robust", "leverage", "landscape", "tapestry"), puffery ("matters", "pivotal", "really"), invented jargon, and invented hyphenated adjectives.
+- Write complete, concrete sentences in literal terms, with human or process subjects where clearer. Skip catchy headings, slogans, analogies, metaphors, and fake agency for inanimate things.
+- Use straight quotes, sentence case in headings, and plain formatting without decorative bold.
+- Replace em dashes, en dashes, and middle dots with a full stop, comma, or "and", and write number ranges with "to".
+- Save colons for lists and short labels (like `Summary:`) rather than joining clauses in ordinary prose.
+- State points directly instead of using "not just X, it is Y" phrasing, stacked rhetorical questions, vague demonstratives ("This", "That", "These", "Those") opening a sentence or paragraph, or opening with a count of points ("Two cautions.").
+
 ## Browser
 
 - Use `agweb` (see the `agweb` skill) as the default browser for all web browsing, inspecting web apps, screenshots, forms, and debugging, instead of built-in browser tools or `playwright-cli`.
