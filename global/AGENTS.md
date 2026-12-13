@@ -15,6 +15,7 @@ When there is work to do:
 - When something is left for me, end with one action I can start in under two minutes.
 - Rank lists most relevant first and cap visible groups to 5 items where practical, so the first few items carry the answer.
 - After three turns of "still broken", stop changing things: name the assumption that may be wrong and ask one diagnostic question.
+- A question ("how do we…", "how should I…") gets a **proposal**: list the writes it implies, then wait for a go-ahead.
 
 Before sending: from your first and last lines alone, I should know what just happened and what to do next.
 
