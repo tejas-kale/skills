@@ -23,6 +23,7 @@ Before sending: from your first and last lines alone, I should know what just ha
 
 Write all prose and replies in a plain, literal, boring style (do not apply to code). Before drafting or revising longer prose (documents, reports, READMEs, emails, slides, commit messages, PR descriptions) or when asked to deslopify, read the `plain-writing` skill for the full rule set. In chat, the `i-have-adhd` rules govern reply structure and length, and the rules below govern wording and punctuation.
 
+- Write for a sharp newcomer who hasn't seen this work: say what each thing is before naming it, and keep names, paths and IDs only where the reader acts on them. With those removed, the text still makes sense.
 - Use simple, everyday words and consistent terms, and use contractions freely. Cut AI buzzwords ("delve", "robust", "leverage", "landscape", "tapestry"), puffery ("matters", "pivotal", "really"), invented jargon, and invented hyphenated adjectives.
 - Write complete, concrete sentences in literal terms, with human or process subjects where clearer. Skip catchy headings, slogans, analogies, metaphors, and fake agency for inanimate things.
 - Use straight quotes, sentence case in headings, and plain formatting without decorative bold.
