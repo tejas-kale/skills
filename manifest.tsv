@@ -31,3 +31,5 @@ setup-pre-commit	mattpocock/skills	skills/misc/setup-pre-commit	24fe0ef7737efae1
 i-have-adhd	ayghri/i-have-adhd	skills/i-have-adhd	1ecea1993b7fce257ffbd686c070948b5e07eda6
 plain-writing	docwriter-org/plain-writing-skill	skills/plain-writing	7bd9f882262a242433fd8fb8a32bc9189fe1dc0a
 socratic-tutor	janestreet/agent_skills	socratic-tutor	45a7e47ad18b692e0df94df5619bc38b482f3d51
+marimo-pair	marimo-team/marimo-pair	skills/marimo-pair	bd99ed177ea898b9e8ca627ecc6dee2972ffc5ca
+retro-marimo-pair	marimo-team/marimo-pair	skills/retro-marimo-pair	bd99ed177ea898b9e8ca627ecc6dee2972ffc5ca
