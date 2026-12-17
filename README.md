@@ -56,6 +56,7 @@ scripts/refresh --add <group>/<name> <owner/repo> <path-in-repo> [ref]
 - [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) (MIT, `licenses/i-have-adhd.LICENSE`): `i-have-adhd`.
 - [docwriter-org/plain-writing-skill](https://github.com/docwriter-org/plain-writing-skill) (MIT, `licenses/plain-writing-skill.LICENSE`): `plain-writing`.
 - [janestreet/agent_skills](https://github.com/janestreet/agent_skills) (MIT, `licenses/janestreet-agent_skills.LICENSE`): `socratic-tutor`.
+- [marimo-team/marimo-pair](https://github.com/marimo-team/marimo-pair) (Apache-2.0, `licenses/marimo-pair.LICENSE`): `marimo-pair` and `retro-marimo-pair`.
 - `show-me` is adapted from [humanlayer/skills](https://github.com/humanlayer/skills): ASCII output in place of Mermaid and HTML.
 - `evals` distils the method of *Evals for AI Engineers* (Shreya Shankar and Hamel Husain, O'Reilly, 2026). The text, the examples and `scripts/evalstats.py` are written here; no text of the book is copied.
 - `explain` takes its idea and its page patterns from [html-effectiveness](https://thariqs.github.io/html-effectiveness/) (Anthropic, Apache-2.0). The template, the scripts and the house style are written here; `PATTERNS.md` links to those examples.
