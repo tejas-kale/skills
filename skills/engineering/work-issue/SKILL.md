@@ -93,3 +93,11 @@ Done when PR `#<pr>` is merged and issue `#<n>` is closed (or `merge-gate` has r
 ## Report
 
 End with the PR URL, reviewer used, blocking findings fixed (count), `review-addressed` status, PR merge outcome, and whether issue `#<n>` is closed.
+
+If `merge-gate` stopped the PR, also give the reason, whether CI passed on the head commit, and this command for the user to run after reviewing the PR (fill in the repo and PR number):
+
+```bash
+gh workflow run merge-gate -R tejas-kale/<repo> -f pr=<pr>
+```
+
+Say that it skips every gate check, including CI, and that removing `needs-human` only makes the gate run again. Never run it yourself.
