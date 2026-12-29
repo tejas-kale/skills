@@ -1,0 +1,3 @@
+interface:
+  display_name: "File Issue"
+  short_description: "File an issue an agent can build, in the app's repo"

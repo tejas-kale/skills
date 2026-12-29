@@ -1,3 +1,0 @@
-interface:
-  display_name: "Agent Queue Issue"
-  short_description: "File a task for an agent in agent-queue"

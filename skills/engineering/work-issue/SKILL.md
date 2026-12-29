@@ -1,6 +1,6 @@
 ---
 name: work-issue
-description: Implement a GitHub issue in the current (or named) repo, open a PR, get a paired cross-agent code review, fix blocking findings, wait for merge-gate to merge it, and close the issue. Use when the user asks to work on, tackle, or ship a GitHub issue.
+description: Implement a GitHub issue in the current (or named) repo, open a PR, get a code review from Pi, fix blocking findings, wait for merge-gate to merge it, and close the issue. Use when the user asks to work on, tackle, or ship a GitHub issue.
 ---
 
 Take one GitHub issue in an app repo from issue through reviewed, CI-checked PR, `merge-gate` merge, and issue closure.
@@ -9,7 +9,7 @@ Take one GitHub issue in an app repo from issue through reviewed, CI-checked PR,
 
 - **Repo**: the current git repo, or `~/Code/<repo>` when started from `~/Code` and the prompt names a repo.
 - **Issue**: issue number `<n>` in that repo.
-- **Me** and **Reviewer** (paired): `claude -> codex`, `codex -> claude`, `antigravity -> codex`.
+- **Me**: the agent you are, `claude`, `codex` or `antigravity`. Pi reviews for all three.
 
 ## Trust
 
@@ -55,17 +55,19 @@ Done when every local CI check passes and `git status` is clean.
 
 Done when the PR exists and you have its PR number `<pr>`.
 
-### 4. Cross-agent review
+### 4. Review by Pi
 
-Run the paired reviewer through the host review gate:
+Run Pi through the host review gate:
 
 ```bash
-review-diff --reviewer <reviewer> --base origin/main --issue <n> --pr <pr> --post
+review-diff --reviewer pi --base origin/main --issue <n> --pr <pr> --post
 ```
 
-`review-diff` invokes `<reviewer>` read-only using the `code-review` skill, posts the review with `<!-- agent-queue:review reviewer=<reviewer> -->` on PR `#<pr>`, and prints the full review to stdout.
+`review-diff` runs Pi read-only on an OpenRouter model with the `code-review` skill, posts the review with `<!-- agent-queue:review reviewer=pi -->` on PR `#<pr>`, and prints the full review to stdout.
 
-- **Fallback (if `review-diff` is not installed yet):** run the `code-review` skill locally against `origin/main` with the issue as spec, fix any findings in step 5, push, and tell the user `sandbox-review setup` is needed for automatic `merge-gate` hand-off (do not forge the paired reviewer's marker).
+If it fails (no OpenRouter credit, a diff that is too large, an incomplete review), stop and report its error: `merge-gate` accepts only Pi's review.
+
+- **Fallback (if `review-diff` is not installed yet):** run the `code-review` skill locally against `origin/main` with the issue as spec, fix any findings in step 5, push, and tell the user `sandbox-review setup` is needed for automatic `merge-gate` hand-off (do not forge Pi's marker).
 
 Done when you have the `## Blocking` and `## Non-blocking` lists.
 
@@ -92,7 +94,7 @@ Done when PR `#<pr>` is merged and issue `#<n>` is closed (or `merge-gate` has r
 
 ## Report
 
-End with the PR URL, reviewer used, blocking findings fixed (count), `review-addressed` status, PR merge outcome, and whether issue `#<n>` is closed.
+End with the PR URL, blocking findings fixed (count), `review-addressed` status, PR merge outcome, and whether issue `#<n>` is closed.
 
 If `merge-gate` stopped the PR, also give the reason, whether CI passed on the head commit, and this command for the user to run after reviewing the PR (fill in the repo and PR number):
 
